@@ -1,0 +1,6 @@
+# External feeds for UniXNU-<device>. Pin exact 40-char commit SHAs after review.
+[[source]]
+kind = "soc"
+name = "sm8650"
+git = "https://github.com/UniXNU/UniXNU-sm8550-common.git"
+commit = "REPLACE_WITH_PINNED_SOC_COMMIT"

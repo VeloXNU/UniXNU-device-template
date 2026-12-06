@@ -1,0 +1,3 @@
+# Minimal board kernel defconfig template
+CONFIG_ARM64=y
+CONFIG_VELOXNU_DEVICE=y

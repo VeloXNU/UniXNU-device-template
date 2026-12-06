@@ -1,0 +1,6 @@
+# Copy to local.toml (git-ignored) and fill in your local cache paths.
+[paths]
+kernelcache = "/path/to/ipsw/kernelcache.macho"
+trust_cache = "/path/to/ipsw/trustcache"
+data_ramdisk = "/path/to/data_ramdisk.img"
+vendor_firmware = "/path/to/extracted_vendor_fw"

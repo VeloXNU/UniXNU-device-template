@@ -1,0 +1,32 @@
+schema_version = 2
+
+[board]
+name = "REQUIRED_BOARD_CODENAME"
+soc = "REQUIRED_SOC_MODEL" # e.g. SM8650
+description = "REQUIRED_DEVICE_DESCRIPTION"
+soc_source = "sm8650"
+os_profile = "ipados-27.0.1-24A446"
+
+[userdata]
+first_lba = 0 # REQUIRED_FROM_HARVESTER_PARTITIONS
+last_lba = 0  # REQUIRED_FROM_HARVESTER_PARTITIONS
+lba_bytes = 4096
+
+[kernel]
+defconfig = "board_defconfig"
+config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+
+[payload]
+volume = "VELOXNUESP"
+size_mib = 192
+loader = "firmware"
+title = "VeloXNU XNU entry"
+kernel_args = ["-v", "serial=3", "debug=0x14e", "uefi-watchdog=1", "autoreset=180"]
+
+[device_tree]
+source = "device:dts/board.dts"
+include_dirs = ["soc:dts"]
+
+[components]
+include = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "RamBlock", "GopFramebuffer", "QcomMemorySetup", "XnuPrelink", "DarwinBoot"]

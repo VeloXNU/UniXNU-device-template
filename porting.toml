@@ -1,0 +1,34 @@
+schema_version = 2
+
+[device]
+name = "REQUIRED_BOARD_CODENAME"
+soc = "REQUIRED_SOC_MODEL"
+os_profile = "ipados-27.0.1-24A446"
+
+[[area]]
+id = "bringup"
+status = "planned"
+components = ["DarwinBoot", "ArmDTPlatform", "ArmCpu"]
+paths = ["dts/board.dts", "board.toml"]
+findings = ["Fill in Stage 1 RAMCON / Guard WDT 30s/45s results here."]
+
+[[area]]
+id = "memory"
+status = "planned"
+components = ["QcomMemorySetup"]
+paths = ["board.toml"]
+findings = ["Run QcomMemorySetup probe on harvester output and record adopted GiB."]
+
+[[area]]
+id = "storage"
+status = "planned"
+components = ["RamBlock"]
+paths = ["board.toml"]
+findings = []
+
+[[area]]
+id = "display"
+status = "planned"
+components = ["GopFramebuffer"]
+paths = ["dts/board.dts"]
+findings = []

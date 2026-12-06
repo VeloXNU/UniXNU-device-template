@@ -1,0 +1,26 @@
+name: Porting Record Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-porting-toml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate TOML syntax and zero binary blobs
+        run: |
+          python3 -c '
+          import pathlib, tomllib
+          for name in ("board.toml", "porting.toml", "feeds.toml"):
+              tomllib.loads(pathlib.Path(name).read_text(encoding="utf-8"))
+          bad = [p for p in pathlib.Path(".").rglob("*") if p.is_file() and ".git" not in p.parts and p.suffix.lower() in (".bin", ".mbn", ".mdt", ".img", ".macho")]
+          assert not bad, f"Forbidden binary blobs committed: {bad}"
+          print("OK: TOML syntax valid and zero binary blobs.")
+          '

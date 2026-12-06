@@ -1,0 +1,24 @@
+/dts-v1/;
+
+/ {
+    model = "REQUIRED_DEVICE_MODEL";
+    compatible = "qcom,sm8650";
+    #address-cells = <2>;
+    #size-cells = <2>;
+
+    chosen {
+        bootargs = "debug=0x14e uefi-watchdog=1 autoreset=180";
+    };
+
+    memory@80000000 {
+        device_type = "memory";
+        /* Fill from harvester/iomem.txt and QcomMemorySetup probe */
+        reg = <0x0 0x80000000 0x0 0x0>;
+    };
+
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+    };
+};

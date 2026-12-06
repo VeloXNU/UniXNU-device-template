@@ -1,0 +1,12 @@
+.cache/
+build/
+out/
+local.toml
+__pycache__/
+*.pyc
+*.bin
+*.mbn
+*.mdt
+*.img
+*.macho
+.DS_Store
